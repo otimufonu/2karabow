@@ -2271,7 +2271,7 @@ function runRouletteSpinInModal() {
   }
 
   function openSettingsModal() {
-    const { teamCount, songCount, teamNames, spareDiff, rerollPenalty, finalStrikeBonus, finalSpareBonus, theme } = gameState.settings;
+    const { teamCount, songCount, teamNames, venue, spareDiff, rerollPenalty, finalStrikeBonus, finalSpareBonus, theme } = gameState.settings;
     
     document.getElementById("setting-venue").value = venue || "カラオケルーム";
     document.getElementById("setting-team-count").value = teamCount;
