@@ -1112,8 +1112,15 @@
       <div id="team-names-container" class="form-group" style="margin-top: 4px;"></div>
       <hr style="border-color: var(--border-color);">
     <div style="font-weight: bold; color: var(--accent-cyan); margin-top:4px;">
+      
   選曲条件
 </div>
+
+      <div class="form-group" style="margin-top: 4px;">
+        <label>会場名 (PDF表記):</label>
+        <input type="text" id="setting-venue" class="form-control" placeholder="例: ビッグエコー 新宿店">
+      </div>
+
 
 <button
   type="button"
@@ -1304,6 +1311,7 @@
       teamCount: 2,
       songCount: 5,
       teamNames: ["チームA", "チームB"],
+      venue: "カラオケルーム",
       spareDiff: 6,
       rerollPenalty: -5,
       finalStrikeBonus: 2,
@@ -1599,6 +1607,10 @@ function markConditionAsUsed(condition) {
         if (gameState.settings && !gameState.settings.theme) {
           gameState.settings.theme = "dark";
         }
+        if (gameState.settings && !gameState.settings.venue) {
+          gameState.settings.venue = "カラオケルーム";
+        }
+
       } catch (e) {
         console.error("データ復元エラー", e);
         initEmptyScores();
@@ -2260,7 +2272,8 @@ function runRouletteSpinInModal() {
 
   function openSettingsModal() {
     const { teamCount, songCount, teamNames, spareDiff, rerollPenalty, finalStrikeBonus, finalSpareBonus, theme } = gameState.settings;
-
+    
+    document.getElementById("setting-venue").value = venue || "カラオケルーム";
     document.getElementById("setting-team-count").value = teamCount;
     document.getElementById("setting-song-count").value = songCount;
     document.getElementById("setting-spare-diff").value = spareDiff;
@@ -2295,6 +2308,7 @@ function runRouletteSpinInModal() {
   function saveSettings() {
     const newTeamCount = parseInt(document.getElementById("setting-team-count").value);
     const newSongCount = parseInt(document.getElementById("setting-song-count").value);
+    const newVenue = (document.getElementById("setting-venue").value || "").trim() || "カラオケルーム";
     const newSpareDiff = parseFloat(document.getElementById("setting-spare-diff").value);
     const newRerollPenalty = parseFloat(document.getElementById("setting-reroll-penalty").value);
     const newFinalStrike = parseFloat(document.getElementById("setting-final-strike").value);
@@ -2329,6 +2343,7 @@ function runRouletteSpinInModal() {
         teamCount: newTeamCount,
         songCount: newSongCount,
         teamNames: newTeamNames,
+        venue: newVenue,
         spareDiff: newSpareDiff,
         rerollPenalty: penaltyVal,
         finalStrikeBonus: newFinalStrike,
@@ -2341,6 +2356,7 @@ function runRouletteSpinInModal() {
         teamCount: newTeamCount,
         songCount: newSongCount,
         teamNames: newTeamNames,
+        venue: newVenue,
         spareDiff: newSpareDiff,
         rerollPenalty: penaltyVal,
         finalStrikeBonus: newFinalStrike,
@@ -2567,6 +2583,7 @@ function runRouletteSpinInModal() {
     ensureConditionsArrays();
 
     const { teamCount, songCount, teamNames } = gameState.settings;
+    const venueName = (gameState.settings && gameState.settings.venue) ? gameState.settings.venue : "カラオケルーム";
 
     const teamResults = [];
     let sumAllTotal = 0;
@@ -2620,7 +2637,7 @@ function runRouletteSpinInModal() {
           <div style="font-size: 10px;">発行日時: ${dateStr}</div>
         </div>
         <div style="display: flex; justify-content: space-between; font-size: 10px;">
-          <span>会場: カラオケルーム</span>
+          <span>会場: ${venueName}</span>
           <span>参加チーム数: ${teamCount} チーム</span>
           <span>総フレーム数: ${songCount} 曲</span>
         </div>
