@@ -1673,9 +1673,10 @@ function markConditionAsUsed(condition) {
     if (!frameData) return null;
 
     const { rawScore, avgScore } = frameData;
-    const diff = rawScore - avgScore;
+     const diff = rawScore - avgScore;
     const isStrike = rawScore >= 92;
     const isSpare = !isStrike && (diff >= gameState.settings.spareDiff);
+    const isGutter = !isStrike && !isSpare && (diff <= 0); // ★追加
 
     const isLastSong = (songIdx === gameState.settings.songCount - 1);
     const nextFrame = isLastSong ? null : gameState.scores[teamIdx][songIdx + 1];
@@ -1711,10 +1712,14 @@ function markConditionAsUsed(condition) {
           isWaiting = true;
         }
       }
+    } else if (isGutter) { // ★追加
+      mark = "GUTTER";
+      bonus = 0;
     } else {
       mark = "OPEN";
       bonus = 0;
     }
+
 
     const subtotal = isWaiting ? baseScore : (baseScore + bonus);
     const displayDiff = diff <= 0 ? "G" : `+${Math.round(diff)}`;
