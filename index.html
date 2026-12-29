@@ -1771,7 +1771,7 @@ function markConditionAsUsed(condition) {
       remainElem.classList.add("result-ready");
       remainElem.disabled = false;
     } else {
-      const remainMinutes = remainFrames * 4;
+      const remainMinutes = remainFrames * 5;
       remainElem.textContent = `残り ${remainFrames} フレーム (約${remainMinutes}分)`;
       remainElem.classList.remove("result-ready");
       remainElem.disabled = true;
