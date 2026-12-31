@@ -678,12 +678,23 @@
       border-color: var(--accent-cyan);
     }
 
-    .num-input-grid {
+        .num-input-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
+      width: 100%;
     }
 
+    .num-input-grid > .form-group {
+      min-width: 0;
+      justify-content: space-between;
+    }
+
+    .num-input-grid .form-control {
+      width: 100%;
+      min-width: 0;
+    }
+    
     .wheel-group {
       display: flex;
       flex-direction: column;
@@ -1151,7 +1162,7 @@
         <label>引き直しペナルティ:</label>
         <input type="number" step="1" id="setting-reroll-penalty" class="form-control">
       </div>
-      <div class="num-input-grid">
+            <div class="num-input-grid">
         <div class="form-group">
           <label>最終ストライク倍率:</label>
           <input type="number" step="1" id="setting-final-strike" class="form-control">
