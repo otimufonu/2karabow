@@ -1136,16 +1136,20 @@
 </div>
 
 <hr style="border-color: var(--border-color);">
-        <div style="font-weight: bold; color: var(--accent-cyan); margin-top:4px;">ルール詳細設定</div>
+               <div style="font-weight: bold; color: var(--accent-cyan); margin-top:4px;">ルール詳細設定</div>
       <div class="num-input-grid">
+        <div class="form-group">
+          <label>ストライク判定 (素点 ≧ X):</label>
+          <input type="number" step="1" min="75" max="100" id="setting-strike-line" class="form-control">
+        </div>
         <div class="form-group">
           <label>スペア判定差 (素点-平均 ≧ X):</label>
           <input type="number" step="1" id="setting-spare-diff" class="form-control">
         </div>
-        <div class="form-group">
-          <label>引き直しペナルティ:</label>
-          <input type="number" step="1" id="setting-reroll-penalty" class="form-control">
-        </div>
+      </div>
+      <div class="form-group" style="margin-top: 4px;">
+        <label>引き直しペナルティ:</label>
+        <input type="number" step="1" id="setting-reroll-penalty" class="form-control">
       </div>
       <div class="num-input-grid">
         <div class="form-group">
@@ -1312,6 +1316,7 @@
       songCount: 4,
       teamNames: ["チームA", "チームB"],
       venue: "カラオケルーム",
+      strikeLine: 92,
       spareDiff: 6,
       rerollPenalty: -5,
       finalStrikeBonus: 3,
@@ -1604,6 +1609,9 @@ function markConditionAsUsed(condition) {
         if (gameState.settings && gameState.settings.rerollPenalty === undefined) {
           gameState.settings.rerollPenalty = -5;
         }
+        if (gameState.settings && gameState.settings.strikeLine === undefined) {
+          gameState.settings.strikeLine = 92;
+        }
         if (gameState.settings && !gameState.settings.theme) {
           gameState.settings.theme = "dark";
         }
@@ -1685,8 +1693,9 @@ function markConditionAsUsed(condition) {
     if (!frameData) return null;
 
     const { rawScore, avgScore } = frameData;
-     const diff = rawScore - avgScore;
-    const isStrike = rawScore >= 92;
+    const diff = rawScore - avgScore;
+    const strikeLine = gameState.settings.strikeLine !== undefined ? gameState.settings.strikeLine : 92;
+    const isStrike = rawScore >= strikeLine;
     const isSpare = !isStrike && (diff >= gameState.settings.spareDiff);
     const isGutter = !isStrike && !isSpare && (diff <= 0); // ★追加
 
@@ -2271,11 +2280,12 @@ function runRouletteSpinInModal() {
   }
 
   function openSettingsModal() {
-    const { teamCount, songCount, teamNames, venue, spareDiff, rerollPenalty, finalStrikeBonus, finalSpareBonus, theme } = gameState.settings;
+    const { teamCount, songCount, teamNames, venue, strikeLine, spareDiff, rerollPenalty, finalStrikeBonus, finalSpareBonus, theme } = gameState.settings;
     
     document.getElementById("setting-venue").value = venue || "カラオケルーム";
     document.getElementById("setting-team-count").value = teamCount;
     document.getElementById("setting-song-count").value = songCount;
+    document.getElementById("setting-strike-line").value = strikeLine !== undefined ? strikeLine : 92;
     document.getElementById("setting-spare-diff").value = spareDiff;
     document.getElementById("setting-reroll-penalty").value = rerollPenalty !== undefined ? rerollPenalty : -5;
     document.getElementById("setting-final-strike").value = finalStrikeBonus;
@@ -2309,6 +2319,8 @@ function runRouletteSpinInModal() {
     const newTeamCount = parseInt(document.getElementById("setting-team-count").value);
     const newSongCount = parseInt(document.getElementById("setting-song-count").value);
     const newVenue = (document.getElementById("setting-venue").value || "").trim() || "カラオケルーム";
+    const newStrikeLine = parseFloat(document.getElementById("setting-strike-line").value);
+    const strikeLineVal = isNaN(newStrikeLine) ? 92 : newStrikeLine;
     const newSpareDiff = parseFloat(document.getElementById("setting-spare-diff").value);
     const newRerollPenalty = parseFloat(document.getElementById("setting-reroll-penalty").value);
     const newFinalStrike = parseFloat(document.getElementById("setting-final-strike").value);
@@ -2330,6 +2342,7 @@ function runRouletteSpinInModal() {
     const isRuleChanged =
       newTeamCount !== gameState.settings.teamCount ||
       newSongCount !== gameState.settings.songCount ||
+      strikeLineVal !== gameState.settings.strikeLine ||
       newSpareDiff !== gameState.settings.spareDiff ||
       penaltyVal !== gameState.settings.rerollPenalty ||
       newFinalStrike !== gameState.settings.finalStrikeBonus ||
@@ -2344,6 +2357,7 @@ function runRouletteSpinInModal() {
         songCount: newSongCount,
         teamNames: newTeamNames,
         venue: newVenue,
+        strikeLine: strikeLineVal,
         spareDiff: newSpareDiff,
         rerollPenalty: penaltyVal,
         finalStrikeBonus: newFinalStrike,
@@ -2357,6 +2371,7 @@ function runRouletteSpinInModal() {
         songCount: newSongCount,
         teamNames: newTeamNames,
         venue: newVenue,
+        strikeLine: strikeLineVal,
         spareDiff: newSpareDiff,
         rerollPenalty: penaltyVal,
         finalStrikeBonus: newFinalStrike,
