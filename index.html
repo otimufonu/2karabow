@@ -8,52 +8,57 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="カラオケボウリング">
+  <!-- レトロデジタル用フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <!-- html2pdf.js (PDF出力用) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <style>
     /* ==========================================
-       1. 基本設定・カラーテーマ（ダーク/ライト）
+       1. 基本設定・カラーテーマ（レトロデジタル）
        ========================================== */
     :root {
-      /* デフォルト（ダークモード） */
-      --bg-color: #0b0d12;
-      --card-bg: #161a22;
-      --panel-bg: #1f2430;
-      --accent-red: #ff2a5f;
-      --accent-yellow: #ffc107;
-      --accent-gold: #ffd700;
-      --accent-cyan: #00e5ff;
-      --accent-orange: #ff9800;
-      --text-main: #ffffff;
-      --text-sub: #a0a8b8;
-      --border-color: #2a3142;
-      --strike-color: #ff3b30;
-      --spare-color: #34c759;
-      --open-color: #007aff;
+      /* デフォルト（ダークモード：CRT/VFD電光掲示板風） */
+      --bg-color: #05080c;
+      --card-bg: #0a1017;
+      --panel-bg: #0c141d;
+      --accent-red: #ff2a55;
+      --accent-yellow: #ffb800;
+      --accent-gold: #ffd400;
+      --accent-cyan: #00f0ff;
+      --accent-orange: #ff7b00;
+      --text-main: #e8fffb;
+      --text-sub: #7492a8;
+      --border-color: #1f3548;
+      --strike-color: #ff2a55;
+      --spare-color: #00ff88;
+      --open-color: #009dff;
 
       /* UIパーツ別詳細カラー */
-      --header-bg-top: #242936;
-      --header-bg-bottom: #12151c;
-      --btn-bg: #2a3142;
-      --btn-text: #ffffff;
-      --btn-border: #404b63;
-      --th-bg: #10131a;
-      --team-bg: #1a202c;
-      --total-bg: #182232;
-      --frame-bg: #12151d;
-      --frame-active-bg: #252b3b;
-      --frame-filled-bg: #1a1e29;
-      --mark-bg: #232938;
-      --reel-bg: #000000;
-      --info-bg: #11151f;
-      --modal-head-bg: #12151c;
-      --input-bg: #0f1218;
-      --input-border: #333a4d;
-      --input-text: #ffffff;
-      --wheel-bg: #0d1017;
-      --wheel-near-color: #ffffff;
-      --summary-bg: #11141c;
+      --header-bg-top: #101d29;
+      --header-bg-bottom: #060b10;
+      --btn-bg: #101d2a;
+      --btn-text: #d8f8ff;
+      --btn-border: #2a4c68;
+      --th-bg: #070d13;
+      --team-bg: #0d1822;
+      --total-bg: #071b24;
+      --frame-bg: #080f16;
+      --frame-active-bg: #102434;
+      --frame-filled-bg: #0c1620;
+      --mark-bg: #101d29;
+      --reel-bg: #020508;
+      --info-bg: #071520;
+      --modal-head-bg: #060d14;
+      --input-bg: #04090e;
+      --input-border: #224058;
+      --input-text: #00f0ff;
+      --wheel-bg: #03070b;
+      --wheel-near-color: #9ec8dc;
+      --summary-bg: #070d14;
+      --scanline-opacity: 0.14;
 
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
@@ -62,44 +67,44 @@
     }
 
     [data-theme="light"] {
-      /* ライトモード */
-      --bg-color: #f1f5f9;
-      --card-bg: #ffffff;
-      --panel-bg: #ffffff;
-      --accent-red: #e11d48;
-      --accent-yellow: #d97706;
-      --accent-gold: #b45309;
-      --accent-cyan: #0284c7;
-      --accent-orange: #ea580c;
-      --text-main: #1e293b;
-      --text-sub: #64748b;
-      --border-color: #cbd5e1;
-      --strike-color: #dc2626;
-      --spare-color: #16a34a;
-      --open-color: #2563eb;
+      /* ライトモード：レトロ液晶（ゲームボーイ/電卓風） */
+      --bg-color: #d6dfd2;
+      --card-bg: #e7ede3;
+      --panel-bg: #e7ede3;
+      --accent-red: #c81e45;
+      --accent-yellow: #b45309;
+      --accent-gold: #92400e;
+      --accent-cyan: #006c84;
+      --accent-orange: #c2410c;
+      --text-main: #18231c;
+      --text-sub: #4b6154;
+      --border-color: #7c9284;
+      --strike-color: #c81e45;
+      --spare-color: #15803d;
+      --open-color: #1d4ed8;
 
-      /* UIパーツ別詳細カラー */
-      --header-bg-top: #e2e8f0;
-      --header-bg-bottom: #cbd5e1;
-      --btn-bg: #e2e8f0;
-      --btn-text: #1e293b;
-      --btn-border: #94a3b8;
-      --th-bg: #f8fafc;
-      --team-bg: #f1f5f9;
-      --total-bg: #e0f2fe;
-      --frame-bg: #ffffff;
-      --frame-active-bg: #bae6fd;
-      --frame-filled-bg: #f8fafc;
-      --mark-bg: #f1f5f9;
-      --reel-bg: #1e293b;
-      --info-bg: #e0f2fe;
-      --modal-head-bg: #e2e8f0;
-      --input-bg: #ffffff;
-      --input-border: #cbd5e1;
-      --input-text: #1e293b;
-      --wheel-bg: #f8fafc;
-      --wheel-near-color: #334155;
-      --summary-bg: #f8fafc;
+      --header-bg-top: #cad6c5;
+      --header-bg-bottom: #b7c6b1;
+      --btn-bg: #cbd7c6;
+      --btn-text: #18231c;
+      --btn-border: #5c7264;
+      --th-bg: #c6d3c1;
+      --team-bg: #d4dfd0;
+      --total-bg: #c0d6cf;
+      --frame-bg: #edf2ea;
+      --frame-active-bg: #b9ded7;
+      --frame-filled-bg: #e1e9dd;
+      --mark-bg: #d5e0d1;
+      --reel-bg: #15211a;
+      --info-bg: #c6dad4;
+      --modal-head-bg: #c3d0be;
+      --input-bg: #f4f8f2;
+      --input-border: #6f8677;
+      --input-text: #18231c;
+      --wheel-bg: #dfe7db;
+      --wheel-near-color: #36493d;
+      --summary-bg: #dbe4d7;
+      --scanline-opacity: 0.06;
     }
 
     * {
@@ -108,7 +113,9 @@
       padding: 0;
       user-select: none;
       -webkit-user-select: none;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: 'Share Tech Mono', 'DotGothic16', "Courier New", monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
     }
 
     body, html {
@@ -117,8 +124,24 @@
       height: 100dvh;
       background-color: var(--bg-color);
       color: var(--text-main);
-      overflow: hidden; /* スクロール禁止 */
+      overflow: hidden;
       position: fixed;
+    }
+
+    /* CRT走査線オーバーレイ */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, var(--scanline-opacity)) 2px,
+        rgba(0, 0, 0, var(--scanline-opacity)) 3px
+      );
+      pointer-events: none;
+      z-index: 9000;
     }
 
     /* PWA Safe Area 考慮 */
@@ -138,9 +161,10 @@
        2. ヘッダー領域
        ========================================== */
     header {
-      height: 42px;
+      height: 44px;
       background: linear-gradient(180deg, var(--header-bg-top) 0%, var(--header-bg-bottom) 100%);
-      border-bottom: 2px solid var(--accent-red);
+      border-bottom: 2px solid var(--accent-cyan);
+      box-shadow: 0 2px 10px rgba(0, 240, 255, 0.15);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -151,13 +175,17 @@
     .logo {
       font-weight: 900;
       font-size: 1.1rem;
-      letter-spacing: 1px;
-      background: linear-gradient(45deg, var(--accent-red), var(--accent-yellow));
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--accent-yellow), var(--accent-red));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 4px rgba(255, 184, 0, 0.45));
       display: flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-info {
@@ -167,22 +195,25 @@
     }
 
     .time-badge {
-      background: rgba(0, 229, 255, 0.15);
+      background: rgba(0, 240, 255, 0.08);
       border: 1px solid var(--accent-cyan);
       color: var(--accent-cyan);
       padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 0.8rem;
+      border-radius: 2px;
+      font-size: 0.78rem;
       font-weight: bold;
       cursor: default;
       font-family: inherit;
+      text-shadow: 0 0 6px rgba(0, 240, 255, 0.5);
+      box-shadow: inset 0 0 8px rgba(0, 240, 255, 0.12);
       transition: all 0.15s ease;
     }
 
     .time-badge.result-ready {
-      background: rgba(52, 199, 89, 0.15);
+      background: rgba(0, 255, 136, 0.12);
       border-color: var(--spare-color);
       color: var(--spare-color);
+      text-shadow: 0 0 6px rgba(0, 255, 136, 0.65);
       cursor: pointer;
       position: relative;
       overflow: hidden;
@@ -196,16 +227,16 @@
       left: -80%;
       width: 45%;
       height: 100%;
-      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.8), transparent);
       transform: skewX(-20deg);
       animation: resultButtonShine 2.8s ease-in-out infinite;
       pointer-events: none;
     }
 
     @keyframes resultButtonPulse {
-      0%, 35%, 100% { box-shadow: 0 0 0 rgba(52, 199, 89, 0); }
-      45% { box-shadow: 0 0 5px rgba(52, 199, 89, 0.45), 0 0 12px rgba(52, 199, 89, 0.25); }
-      55% { box-shadow: 0 0 2px rgba(52, 199, 89, 0.2); }
+      0%, 35%, 100% { box-shadow: 0 0 0 rgba(0, 255, 136, 0); }
+      45% { box-shadow: 0 0 6px rgba(0, 255, 136, 0.55), 0 0 14px rgba(0, 255, 136, 0.3); }
+      55% { box-shadow: 0 0 2px rgba(0, 255, 136, 0.2); }
     }
 
     @keyframes resultButtonShine {
@@ -217,7 +248,7 @@
 
     .time-badge.result-ready:active {
       transform: scale(0.96);
-      opacity: 0.8;
+      opacity: 0.85;
     }
 
     .time-badge:disabled { opacity: 1; }
@@ -231,26 +262,28 @@
       background: var(--btn-bg);
       color: var(--btn-text);
       border: 1px solid var(--btn-border);
-      padding: 5px 12px;
-      border-radius: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 0 rgba(0, 0, 0, 0.6);
+      padding: 5px 11px;
+      border-radius: 2px;
       font-size: 0.78rem;
       font-weight: bold;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: active 0.1s;
+      transition: transform 0.08s;
     }
 
     .btn:active {
-      transform: scale(0.95);
-      opacity: 0.8;
+      transform: translateY(1px);
+      box-shadow: none;
+      opacity: 0.88;
     }
 
-    .btn-danger { background: #8b0000; border-color: var(--accent-red); color: #fff; }
-    .btn-primary { background: #0055b8; border-color: var(--open-color); color: #fff; }
-    .btn-success { background: #1b7a3e; border-color: var(--spare-color); color: #fff; }
-    .btn-warning { background: #b75300; border-color: var(--accent-orange); color: #fff; }
+    .btn-danger { background: #5a0016; border-color: var(--accent-red); color: #ffd9e2; }
+    .btn-primary { background: #003e73; border-color: var(--open-color); color: #d6f1ff; }
+    .btn-success { background: #094f2c; border-color: var(--spare-color); color: #d1ffe8; }
+    .btn-warning { background: #6b3300; border-color: var(--accent-orange); color: #ffe7cc; }
 
     /* ==========================================
        3. メインコンテンツ
@@ -258,7 +291,7 @@
     main {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 190px;
+      grid-template-columns: 1fr 194px;
       gap: 8px;
       padding: 8px;
       min-height: 0;
@@ -267,8 +300,9 @@
 
     .score-section {
       background: var(--card-bg);
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      border: 2px solid var(--border-color);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -299,40 +333,45 @@
 
     .score-table th {
       background: var(--th-bg);
-      color: var(--text-sub);
-      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      font-size: 0.72rem;
       height: 24px;
+      letter-spacing: 1px;
     }
 
-       .team-name-cell {
+    .team-name-cell {
       background: var(--team-bg);
       font-weight: bold;
       font-size: clamp(0.7rem, 25cqh, 1.1rem);
       color: var(--accent-yellow);
+      text-shadow: 0 0 6px rgba(255, 184, 0, 0.35);
       width: 90px;
       word-break: break-all;
-      container-type: size; /* ★枠サイズを判定基準にする */
+      container-type: size;
     }
 
     .total-score-cell {
       background: var(--total-bg);
       color: var(--accent-cyan);
-      font-size: clamp(0.9rem, 45cqh, 1.8rem);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+      font-size: clamp(0.95rem, 48cqh, 1.9rem);
       font-weight: 900;
       width: 70px;
-      container-type: size; /* ★枠サイズを判定基準にする */
+      container-type: size;
     }
 
     .frame-cell {
       background: var(--frame-bg);
       cursor: pointer;
       position: relative;
-      transition: background 0.2s;
-      container-type: size; /* ★追加：セル自体の縦横サイズをコンテナとして定義 */
+      transition: background 0.15s;
+      container-type: size;
     }
 
     .frame-cell.active {
       outline: 2px solid var(--accent-yellow);
+      outline-offset: -2px;
+      box-shadow: inset 0 0 14px rgba(255, 184, 0, 0.25);
       background: var(--frame-active-bg) !important;
     }
 
@@ -359,7 +398,7 @@
       align-items: center;
       justify-content: center;
       color: var(--text-sub);
-      font-size: clamp(0.6rem, 28cqh, 1.2rem); /* ★cqh単位に変更 */
+      font-size: clamp(0.65rem, 30cqh, 1.25rem);
     }
 
     .mark-val {
@@ -370,11 +409,17 @@
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      font-size: clamp(0.65rem, 32cqh, 1.3rem); /* ★cqh単位に変更 */
+      font-size: clamp(0.7rem, 34cqh, 1.35rem);
     }
 
-    .mark-strike { color: var(--accent-red); }
-    .mark-spare { color: var(--spare-color); }
+    .mark-strike {
+      color: var(--accent-red);
+      text-shadow: 0 0 8px rgba(255, 42, 85, 0.75);
+    }
+    .mark-spare {
+      color: var(--spare-color);
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.7);
+    }
     .mark-g { color: var(--text-sub); }
 
     .frame-bottom {
@@ -383,24 +428,25 @@
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      font-size: clamp(0.75rem, 40cqh, 1.6rem); /* ★cqh単位に変更 */
+      font-size: clamp(0.8rem, 42cqh, 1.65rem);
       color: var(--text-main);
+      text-shadow: 0 0 4px rgba(232, 255, 251, 0.25);
     }
 
     .waiting-text {
-      font-size: clamp(0.55rem, 26cqh, 1rem); /* ★cqh単位に変更 */
-      color: #e6a23c;
+      font-size: clamp(0.55rem, 26cqh, 0.95rem);
+      color: var(--accent-orange);
     }
-
 
     .input-section {
       background: var(--card-bg);
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      border: 2px solid var(--border-color);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
       padding: 6px;
-      gap: 4px;
+      gap: 5px;
       overflow: hidden;
       height: 100%;
     }
@@ -410,29 +456,32 @@
       text-align: center;
       color: var(--accent-cyan);
       background: var(--info-bg);
-      padding: 3px 4px;
-      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      padding: 4px;
+      border-radius: 2px;
       font-weight: bold;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-shadow: 0 0 5px rgba(0, 240, 255, 0.35);
     }
 
     .save-btn {
       width: 100%;
-      padding: 6px;
-      font-size: 0.85rem;
+      padding: 7px;
+      font-size: 0.88rem;
       font-weight: bold;
       margin-top: auto;
+      letter-spacing: 2px;
     }
 
     /* ==========================================
-       4. フッター
+       4. フッター（電光ティッカー風）
        ========================================== */
     .roulette-footer {
       height: 50px;
       background: var(--card-bg);
-      border-top: 1px solid var(--border-color);
+      border-top: 2px solid var(--border-color);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -445,8 +494,9 @@
       width: 70%;
       height: 100%;
       background: var(--reel-bg);
-      border: 1px solid var(--accent-red);
-      border-radius: 6px;
+      border: 1px solid var(--accent-yellow);
+      border-radius: 2px;
+      box-shadow: inset 0 0 12px rgba(255, 184, 0, 0.2);
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -464,9 +514,10 @@
     .result-ticker-text {
       display: inline-block;
       white-space: nowrap;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: bold;
       color: var(--accent-yellow);
+      text-shadow: 0 0 6px rgba(255, 184, 0, 0.6);
     }
 
     .result-ticker-text.scroll {
@@ -483,35 +534,36 @@
       flex: 3;
       width: 30%;
       height: 100%;
-      background: linear-gradient(135deg, #ff2a5f 0%, #b3002d 100%);
-      color: white;
-      border: none;
+      background: linear-gradient(180deg, #e61e4d 0%, #8f0024 100%);
+      color: #fff;
+      border: 1px solid #ff6b8b;
       padding: 0;
-      border-radius: 6px;
+      border-radius: 2px;
       font-weight: 900;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+      letter-spacing: 2px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      box-shadow: 0 2px 0 #7a001e;
+      box-shadow: 0 2px 0 #4d0013;
     }
 
     .roulette-btn:active {
       transform: translateY(2px);
-      box-shadow: 0 0 0 #7a001e;
+      box-shadow: none;
     }
 
     .reroll-btn {
       flex: 3;
       width: 30%;
       height: 100%;
-      background: linear-gradient(135deg, #ff9800 0%, #b56a00 100%);
-      color: white;
-      border: none;
+      background: linear-gradient(180deg, #e68200 0%, #8a4b00 100%);
+      color: #fff;
+      border: 1px solid #ffbd59;
       padding: 0;
-      border-radius: 6px;
+      border-radius: 2px;
       font-weight: bold;
       font-size: 0.82rem;
       cursor: pointer;
@@ -519,12 +571,12 @@
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      box-shadow: 0 2px 0 #734300;
+      box-shadow: 0 2px 0 #4d2a00;
     }
 
     .reroll-btn:active {
       transform: translateY(2px);
-      box-shadow: 0 0 0 #734300;
+      box-shadow: none;
     }
 
     .reel-window {
@@ -532,13 +584,13 @@
       min-height: 80px;
       background: var(--reel-bg);
       border: 2px solid var(--accent-red);
-      border-radius: 6px;
+      border-radius: 2px;
       overflow: hidden;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 0 10px rgba(255, 42, 95, 0.3);
+      box-shadow: inset 0 0 14px rgba(255, 42, 85, 0.35);
     }
 
     .reel-container {
@@ -549,9 +601,10 @@
     }
 
     .reel-item {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: bold;
       color: var(--accent-yellow);
+      text-shadow: 0 0 8px rgba(255, 184, 0, 0.65);
       line-height: 1.3;
       word-break: break-all;
     }
@@ -596,7 +649,7 @@
     .modal-overlay {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.88);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -613,26 +666,27 @@
 
     .modal-content {
       background: var(--panel-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
+      border: 2px solid var(--accent-cyan);
+      border-radius: 2px;
       width: 90%;
       max-width: 500px;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.22);
       overflow: hidden;
     }
 
     .modal-header {
       background: var(--modal-head-bg);
-      padding: 10px 16px;
+      padding: 10px 14px;
       font-weight: bold;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border-color);
       color: var(--accent-yellow);
+      letter-spacing: 1px;
     }
 
     .modal-body {
@@ -669,16 +723,17 @@
       border: 1px solid var(--input-border);
       color: var(--input-text);
       padding: 5px 6px;
-      border-radius: 6px;
-      font-size: 0.82rem;
+      border-radius: 2px;
+      font-size: 0.84rem;
     }
 
     .form-control:focus {
       outline: none;
       border-color: var(--accent-cyan);
+      box-shadow: 0 0 6px rgba(0, 240, 255, 0.35);
     }
 
-        .num-input-grid {
+    .num-input-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
@@ -694,7 +749,7 @@
       width: 100%;
       min-width: 0;
     }
-    
+
     .wheel-group {
       display: flex;
       flex-direction: column;
@@ -703,9 +758,10 @@
     }
 
     .wheel-label {
-      color: var(--text-sub);
+      color: var(--accent-yellow);
       font-size: 0.72rem;
       font-weight: bold;
+      letter-spacing: 1px;
     }
 
     .wheel-container {
@@ -714,9 +770,9 @@
       height: 112px;
       background: var(--wheel-bg);
       border: 1px solid var(--border-color);
-      border-radius: 6px;
+      border-radius: 2px;
       overflow: hidden;
-      box-shadow: inset 0 0 8px rgba(0,0,0,0.3);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.65);
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
@@ -726,13 +782,13 @@
     .wheel-highlight {
       position: absolute;
       top: 42px;
-      left: 4px;
-      right: 4px;
+      left: 3px;
+      right: 3px;
       height: 28px;
       border-top: 2px solid var(--accent-cyan);
       border-bottom: 2px solid var(--accent-cyan);
-      background: rgba(0, 229, 255, 0.08);
-      border-radius: 4px;
+      background: rgba(0, 240, 255, 0.1);
+      border-radius: 0;
       pointer-events: none;
       z-index: 2;
     }
@@ -752,7 +808,7 @@
       height: 28px;
       line-height: 28px;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       color: var(--text-sub);
       opacity: 0;
       pointer-events: none;
@@ -764,15 +820,15 @@
     .wheel-item.selected {
       opacity: 1;
       color: var(--accent-cyan);
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       font-weight: 900;
-      text-shadow: 0 0 6px rgba(0, 229, 255, 0.6);
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.75);
       z-index: 3;
     }
 
     .wheel-item.near {
-      opacity: 0.55;
-      font-size: 0.92rem;
+      opacity: 0.5;
+      font-size: 0.95rem;
       color: var(--wheel-near-color);
       z-index: 1;
     }
@@ -837,8 +893,7 @@
       opacity: 1;
       visibility: visible;
     }
-    
-        /* ストライク・スペア演出中は画像を表示し、従来のテキストを隠す */
+
     .effect-overlay.strike-anim .strike-img,
     .effect-overlay.spare-anim .strike-img {
       display: block;
@@ -849,7 +904,6 @@
     .effect-overlay.spare-anim .effect-text {
       display: none !important;
     }
-
 
     .effect-burst {
       position: absolute;
@@ -931,20 +985,18 @@
       75% { transform: translateY(0) scale(1.03); opacity: 1; }
       100% { transform: translateY(-100vh) scale(0.4) rotate(-10deg); opacity: 0; }
     }
-    
-        /* ストライク画像表示用のスタイル */
+
     .strike-img {
       position: absolute;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      object-fit: contain; /* 画像を切らずに画面いっぱいに収めます（隙間なく埋めたい場合は cover に変更） */
+      object-fit: contain;
       display: none;
       z-index: 10;
     }
 
-    /* ストライク演出中は画像を表示し、従来の吹き出しテキストを隠す */
     .effect-overlay.strike-anim .strike-img {
       display: block;
     }
@@ -952,29 +1004,24 @@
     .effect-overlay.strike-anim .effect-text {
       display: none !important;
     }
-/* -----------------------------------
-   画像振動（ガタガタ）アニメーション
------------------------------------ */
-@keyframes shake {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  10% { transform: translate(-8px, -5px) rotate(-1deg); }
-  20% { transform: translate(8px, 5px) rotate(1deg); }
-  30% { transform: translate(-8px, 5px) rotate(0deg); }
-  40% { transform: translate(8px, -5px) rotate(1deg); }
-  50% { transform: translate(-8px, -5px) rotate(-1deg); }
-  60% { transform: translate(8px, 5px) rotate(0deg); }
-  70% { transform: translate(-8px, 5px) rotate(-1deg); }
-  80% { transform: translate(8px, -5px) rotate(1deg); }
-  90% { transform: translate(-8px, -5px) rotate(0deg); }
-  100% { transform: translate(0, 0) rotate(0deg); }
-}
 
-/* 振動用クラス（0.08秒周期で無限ループ） */
-.strike-img.shake {
-  animation: shake 0.08s infinite;
-}
+    @keyframes shake {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      10% { transform: translate(-8px, -5px) rotate(-1deg); }
+      20% { transform: translate(8px, 5px) rotate(1deg); }
+      30% { transform: translate(-8px, 5px) rotate(0deg); }
+      40% { transform: translate(8px, -5px) rotate(1deg); }
+      50% { transform: translate(-8px, -5px) rotate(-1deg); }
+      60% { transform: translate(8px, 5px) rotate(0deg); }
+      70% { transform: translate(-8px, 5px) rotate(-1deg); }
+      80% { transform: translate(8px, -5px) rotate(1deg); }
+      90% { transform: translate(-8px, -5px) rotate(0deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
 
-    
+    .strike-img.shake {
+      animation: shake 0.08s infinite;
+    }
   </style>
 </head>
 <body>
@@ -985,7 +1032,7 @@
     <div class="logo">🎤 <span id="header-venue-title">カラオケルーム</span></div>
     <div class="header-info">
       <button id="remaining-time" class="time-badge" onclick="openResultModal()" disabled>
-        残り -- フレーム (約--分)
+        [ 残 --F / 約--m ]
       </button>
     </div>
     <div class="header-btns">
@@ -1003,8 +1050,8 @@
         <table class="score-table">
           <thead>
             <tr id="score-table-header">
-              <th style="width: 80px;">チーム</th>
-              <th style="width: 70px;">合計</th>
+              <th style="width: 80px;">TEAM</th>
+              <th style="width: 70px;">TOTAL</th>
             </tr>
           </thead>
           <tbody id="score-table-body">
@@ -1016,7 +1063,7 @@
 
     <!-- 右部: スコア入力エリア -->
     <section class="input-section">
-      <div id="target-frame-display" class="target-frame-info">対象: 1曲目 - チーム1</div>
+      <div id="target-frame-display" class="target-frame-info">&gt; 1F - チーム1</div>
       
       <div class="form-group">
         <label>曲名 (任意):</label>
@@ -1044,7 +1091,7 @@
         </div>
       </div>
 
-      <button id="btn-save-score" class="btn btn-success save-btn" onclick="saveScoreInput()">セット</button>
+      <button id="btn-save-score" class="btn btn-success save-btn" onclick="saveScoreInput()">SET</button>
     </section>
   </main>
 
@@ -1064,18 +1111,18 @@
 <div id="roulette-modal" class="modal-overlay">
   <div class="modal-content" style="max-width: 440px;">
     <div class="modal-header">
-      <span id="roulette-modal-title">🎰 選曲条件ルーレット</span>
+      <span id="roulette-modal-title">[SLOT] 選曲条件ルーレット</span>
       <span style="cursor:pointer;" onclick="closeModal('roulette-modal')">✕</span>
     </div>
     <div class="modal-body" style="padding: 20px 14px; text-align: center;">
       <div id="reel-window" class="reel-window">
         <div id="reel-container" class="reel-container">
-          <div id="reel-text" class="reel-item">ルーレット回転中...</div>
+          <div id="reel-text" class="reel-item">SPINNING...</div>
         </div>
       </div>
     </div>
     <div class="modal-footer" style="justify-content: center;">
-      <button id="btn-modal-spin-close" class="btn btn-primary" style="width: 100%; padding: 8px; font-size: 0.9rem; display: none;" onclick="closeModal('roulette-modal')">確定</button>
+      <button id="btn-modal-spin-close" class="btn btn-primary" style="width: 100%; padding: 8px; font-size: 0.9rem; display: none;" onclick="closeModal('roulette-modal')">OK / 確定</button>
     </div>
   </div>
 </div>
@@ -1099,7 +1146,7 @@
 <div id="settings-modal" class="modal-overlay">
   <div class="modal-content">
     <div class="modal-header">
-      <span>ゲーム設定</span>
+      <span>[SYS] ゲーム設定</span>
       <span style="cursor:pointer;" onclick="closeModal('settings-modal')">✕</span>
     </div>
     <div class="modal-body">
@@ -1116,38 +1163,34 @@
       <div class="form-group" style="margin-top: 4px;">
         <label>画面テーマ (配色):</label>
         <select id="setting-theme" class="form-control">
-          <option value="dark">ダークモード</option>
-          <option value="light">ライトモード</option>
+          <option value="dark">CRT ダークモード</option>
+          <option value="light">LCD ライトモード</option>
         </select>
       </div>
       <div id="team-names-container" class="form-group" style="margin-top: 4px;"></div>
       <hr style="border-color: var(--border-color);">
-    <div style="font-weight: bold; color: var(--accent-cyan); margin-top:4px;">
-      
-  
-</div>
 
       <div class="form-group" style="margin-top: 4px;">
-        <label>会場名 (PDF表記):</label>
+        <label>会場名 (ヘッダー・PDF表記):</label>
         <input type="text" id="setting-venue" class="form-control" placeholder="例: ビッグエコー 新宿店">
       </div>
 
-<div style="font-weight: bold; color: var(--accent-cyan); margin-top:4px;">選曲条件</div>
-<button
-  type="button"
-  class="btn btn-primary"
-  style="width:100%; padding:8px; margin-top:4px;"
-  onclick="openConditionsEditor()"
->
-  🎰 選曲条件を編集
-</button>
+      <div style="font-weight: bold; color: var(--accent-cyan); margin-top:4px;">&gt; 選曲条件</div>
+      <button
+        type="button"
+        class="btn btn-primary"
+        style="width:100%; padding:8px; margin-top:4px;"
+        onclick="openConditionsEditor()"
+      >
+        [EDIT] 選曲条件を編集
+      </button>
 
-<div style="font-size:0.7rem; color:var(--text-sub); margin-top:2px;">
-  選曲条件の追加・編集・削除を行います。
-</div>
+      <div style="font-size:0.7rem; color:var(--text-sub); margin-top:2px;">
+        選曲条件の追加・編集・削除を行います。
+      </div>
 
-<hr style="border-color: var(--border-color);">
-               <div style="font-weight: bold; color: var(--accent-cyan); margin-top:4px;">ルール詳細設定</div>
+      <hr style="border-color: var(--border-color);">
+      <div style="font-weight: bold; color: var(--accent-cyan); margin-top:4px;">&gt; ルール詳細設定</div>
       <div class="num-input-grid">
         <div class="form-group">
           <label>ストライク判定 (素点 ≧ X):</label>
@@ -1162,7 +1205,7 @@
         <label>引き直しペナルティ:</label>
         <input type="number" step="1" id="setting-reroll-penalty" class="form-control">
       </div>
-            <div class="num-input-grid">
+      <div class="num-input-grid">
         <div class="form-group">
           <label>最終ストライク倍率:</label>
           <input type="number" step="1" id="setting-final-strike" class="form-control">
@@ -1183,7 +1226,7 @@
 <div id="reroll-modal" class="modal-overlay">
   <div class="modal-content">
     <div class="modal-header">
-      <span>🎰 ルーレット引き直し確認</span>
+      <span>[REROLL] ルーレット引き直し確認</span>
       <span style="cursor:pointer;" onclick="closeModal('reroll-modal')">✕</span>
     </div>
     <div class="modal-body">
@@ -1205,7 +1248,7 @@
 <div id="breakdown-modal" class="modal-overlay">
   <div class="modal-content" style="max-width: 700px; width: 95%;">
     <div class="modal-header">
-      <span>スコア詳細内訳</span>
+      <span>[DATA] スコア詳細内訳</span>
       <span style="cursor:pointer;" onclick="closeModal('breakdown-modal')">✕</span>
     </div>
     <div class="modal-body" id="breakdown-body"></div>
@@ -1219,7 +1262,7 @@
 <div id="result-modal" class="modal-overlay">
   <div class="modal-content">
     <div class="modal-header">
-      <span>🏆 最終計算結果</span>
+      <span>[RESULT] 最終計算結果</span>
       <span style="cursor:pointer;" onclick="closeModal('result-modal')">✕</span>
     </div>
     <div class="modal-body" id="result-body"></div>
@@ -1244,79 +1287,78 @@
   const DEFAULT_CONDITIONS = [
     "自由！",
     "男性ボーカルの曲",
-"女性ボーカルの曲",
-"あ行から始まるアーティスト",
-"か行から始まるアーティスト",
-"さ行から始まるアーティスト",
-"た行から始まるアーティスト",
-"な行から始まるアーティスト",
-"は行から始まるアーティスト",
-"ま行から始まるアーティスト",
-"や行から始まるアーティスト",
-"ら行から始まるアーティスト",
-"わ行から始まるアーティスト",
-"アーティスト名が漢字から始まる",
-"アーティスト名がカタカナから始まる",
-"アーティスト名がひらがなから始まる",
-"アーティスト名がアルファベットから始まる",
-"アーティスト名が5文字以上",
-"アーティスト名が5文字以下",
-"アーティスト名が8文字以下",
-"ソロアーティスト",
-"男女混成グループ",
-"バンド",
-"アーティスト名に色が入っている",
-"ボカロ曲",
-"アイドル曲",
-"芸人もしくはYouTuberの曲",
-"あ行から始まる曲名",
-"か行から始まる曲名",
-"さ行から始まる曲名",
-"た行から始まる曲名",
-"な行から始まる曲名",
-"は行から始まる曲名",
-"ま行から始まる曲名",
-"や行から始まる曲名",
-"ら行から始まる曲名",
-"わ行から始まる曲名",
-"曲名が漢字のみ",
-"曲名がひらがなのみ",
-"曲名がカタカナのみ",
-"曲名がアルファベットのみ",
-"曲名に漢字を含む",
-"曲名に数字を含む",
-"曲名にアルファベットを含む",
-"曲名が5文字以上",
-"曲名が10文字以上",
-"曲名が5文字以下",
-"曲名が8文字以下",
-"曲名に「愛」が入っている",
-"曲名に「の」が入っている",
-"曲名に花の名前が入っている",
-"曲名に長音(ー)が入っている",
-"2000年代以前の曲",
-"2010年代以降の曲",
-"昭和の曲",
-"平成の曲",
-"令和の曲",
-"アニメの曲",
-"ドラマの曲",
-"映画の曲",
-"CMソング",
-"本人映像のみ",
-"歌詞に食べ物が出てくる",
-"歌詞に地名が出てくる",
-"歌詞に乗り物が出てくる",
-"日本語禁止！(歌詞)",
-"英文が含まれる歌詞",
-"英語禁止！(歌詞)",
-"月間DAMベスト50から",
-"なんでもランキング(盛り上がる曲)",
-"なんでもランキング(急上昇)",
-"なんでもランキング(歌いやすい曲)",
-"前の人の曲名としりとり",
-"前の人のアーティスト名としりとり"
-
+    "女性ボーカルの曲",
+    "あ行から始まるアーティスト",
+    "か行から始まるアーティスト",
+    "さ行から始まるアーティスト",
+    "た行から始まるアーティスト",
+    "な行から始まるアーティスト",
+    "は行から始まるアーティスト",
+    "ま行から始まるアーティスト",
+    "や行から始まるアーティスト",
+    "ら行から始まるアーティスト",
+    "わ行から始まるアーティスト",
+    "アーティスト名が漢字から始まる",
+    "アーティスト名がカタカナから始まる",
+    "アーティスト名がひらがなから始まる",
+    "アーティスト名がアルファベットから始まる",
+    "アーティスト名が5文字以上",
+    "アーティスト名が5文字以下",
+    "アーティスト名が8文字以下",
+    "ソロアーティスト",
+    "男女混成グループ",
+    "バンド",
+    "アーティスト名に色が入っている",
+    "ボカロ曲",
+    "アイドル曲",
+    "芸人もしくはYouTuberの曲",
+    "あ行から始まる曲名",
+    "か行から始まる曲名",
+    "さ行から始まる曲名",
+    "た行から始まる曲名",
+    "な行から始まる曲名",
+    "は行から始まる曲名",
+    "ま行から始まる曲名",
+    "や行から始まる曲名",
+    "ら行から始まる曲名",
+    "わ行から始まる曲名",
+    "曲名が漢字のみ",
+    "曲名がひらがなのみ",
+    "曲名がカタカナのみ",
+    "曲名がアルファベットのみ",
+    "曲名に漢字を含む",
+    "曲名に数字を含む",
+    "曲名にアルファベットを含む",
+    "曲名が5文字以上",
+    "曲名が10文字以上",
+    "曲名が5文字以下",
+    "曲名が8文字以下",
+    "曲名に「愛」が入っている",
+    "曲名に「の」が入っている",
+    "曲名に花の名前が入っている",
+    "曲名に長音(ー)が入っている",
+    "2000年代以前の曲",
+    "2010年代以降の曲",
+    "昭和の曲",
+    "平成の曲",
+    "令和の曲",
+    "アニメの曲",
+    "ドラマの曲",
+    "映画の曲",
+    "CMソング",
+    "本人映像のみ",
+    "歌詞に食べ物が出てくる",
+    "歌詞に地名が出てくる",
+    "歌詞に乗り物が出てくる",
+    "日本語禁止！(歌詞)",
+    "英文が含まれる歌詞",
+    "英語禁止！(歌詞)",
+    "月間DAMベスト50から",
+    "なんでもランキング(盛り上がる曲)",
+    "なんでもランキング(急上昇)",
+    "なんでもランキング(歌いやすい曲)",
+    "前の人の曲名としりとり",
+    "前の人のアーティスト名としりとり"
   ];
 
   let conditionsList = [...DEFAULT_CONDITIONS];
@@ -1336,15 +1378,15 @@
     },
     scores: [],
     rerollPenalties: [0, 0],
-    frameConditions: [], // フレームごとの基本（共通）条件
-    teamConditions: [],  // チーム別の個別条件 [teamIdx][songIdx]
+    frameConditions: [],
+    teamConditions: [],
     currentCondition: "（条件未選択）",
     activeCell: { teamIdx: 0, songIdx: 0 },
     isFinished: false
   };
 
   let currentSpinContext = {
-    mode: "base", // "base" (基本条件決定) または "reroll" (引き直し)
+    mode: "base",
     teamIdx: 0,
     songIdx: 0
   };
@@ -1493,123 +1535,50 @@
   });
 
   function fetchConditions() {
-
     try {
-
-        const saved =
-            localStorage.getItem(
-                "KARAOKE_BOWLING_CONDITIONS_V1"
-            );
-
-        if (!saved) {
-
-            return DEFAULT_CONDITIONS.slice();
-
-        }
-
-        const parsed =
-            JSON.parse(saved);
-
-
-        /*
-         * conditions.html形式
-         *
-         * {
-         *   version: 1,
-         *   categories: [
-         *     {
-         *       id: "...",
-         *       name: "...",
-         *       conditions: [...]
-         *     }
-         *   ]
-         * }
-         *
-         * から条件文だけを取り出す
-         */
-
-        if (
-            parsed &&
-            Array.isArray(parsed.categories)
-        ) {
-
-            const conditions =
-                parsed.categories.flatMap(
-                    category =>
-                        Array.isArray(category.conditions)
-                            ? category.conditions
-                            : []
-                )
-                .filter(
-                    condition =>
-                        typeof condition === "string" &&
-                        condition.trim() !== ""
-                );
-
-
-            if (conditions.length > 0) {
-
-                return conditions;
-
-            }
-
-        }
-
-
-        /*
-         * 想定外のデータだった場合は
-         * 初期条件に戻す
-         */
-
+      const saved = localStorage.getItem("KARAOKE_BOWLING_CONDITIONS_V1");
+      if (!saved) {
         return DEFAULT_CONDITIONS.slice();
-
+      }
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.categories)) {
+        const conditions = parsed.categories
+          .flatMap(category => Array.isArray(category.conditions) ? category.conditions : [])
+          .filter(condition => typeof condition === "string" && condition.trim() !== "");
+        if (conditions.length > 0) {
+          return conditions;
+        }
+      }
+      return DEFAULT_CONDITIONS.slice();
     } catch (error) {
-
-        console.error(
-            "条件データの読み込みに失敗しました:",
-            error
-        );
-
-        return DEFAULT_CONDITIONS.slice();
-
+      console.error("条件データの読み込みに失敗しました:", error);
+      return DEFAULT_CONDITIONS.slice();
     }
-}
+  }
 
-function loadUsedConditions() {
-  const saved = localStorage.getItem(USED_CONDITIONS_KEY);
-
-  if (!saved) {
+  function loadUsedConditions() {
+    const saved = localStorage.getItem(USED_CONDITIONS_KEY);
+    if (!saved) return [];
+    try {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) return parsed;
+    } catch (e) {
+      console.error("使用済み条件の読み込みエラー", e);
+    }
     return [];
   }
 
-  try {
-    const parsed = JSON.parse(saved);
+  function saveUsedConditions(usedConditions) {
+    localStorage.setItem(USED_CONDITIONS_KEY, JSON.stringify(usedConditions));
+  }
 
-    if (Array.isArray(parsed)) {
-      return parsed;
+  function markConditionAsUsed(condition) {
+    const usedConditions = loadUsedConditions();
+    if (!usedConditions.includes(condition)) {
+      usedConditions.push(condition);
+      saveUsedConditions(usedConditions);
     }
-  } catch (e) {
-    console.error("使用済み条件の読み込みエラー", e);
   }
-
-  return [];
-}
-
-function saveUsedConditions(usedConditions) {
-  localStorage.setItem(
-    USED_CONDITIONS_KEY,
-    JSON.stringify(usedConditions)
-  );
-}
-
-function markConditionAsUsed(condition) {
-  const usedConditions = loadUsedConditions();
-
-  if (!usedConditions.includes(condition)) {
-    usedConditions.push(condition);
-    saveUsedConditions(usedConditions);
-  }
-}
 
   function loadState() {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -1629,7 +1598,6 @@ function markConditionAsUsed(condition) {
         if (gameState.settings && !gameState.settings.venue) {
           gameState.settings.venue = "カラオケルーム";
         }
-
       } catch (e) {
         console.error("データ復元エラー", e);
         initEmptyScores();
@@ -1708,7 +1676,7 @@ function markConditionAsUsed(condition) {
     const strikeLine = gameState.settings.strikeLine !== undefined ? gameState.settings.strikeLine : 92;
     const isStrike = rawScore >= strikeLine;
     const isSpare = !isStrike && (diff >= gameState.settings.spareDiff);
-    const isGutter = !isStrike && !isSpare && (diff <= 0); // ★追加
+    const isGutter = !isStrike && !isSpare && (diff <= 0);
 
     const isLastSong = (songIdx === gameState.settings.songCount - 1);
     const nextFrame = isLastSong ? null : gameState.scores[teamIdx][songIdx + 1];
@@ -1744,14 +1712,13 @@ function markConditionAsUsed(condition) {
           isWaiting = true;
         }
       }
-    } else if (isGutter) { // ★追加
+    } else if (isGutter) {
       mark = "GUTTER";
       bonus = 0;
     } else {
       mark = "OPEN";
       bonus = 0;
     }
-
 
     const subtotal = isWaiting ? baseScore : (baseScore + bonus);
     const displayDiff = diff <= 0 ? "G" : `+${Math.round(diff)}`;
@@ -1770,7 +1737,7 @@ function markConditionAsUsed(condition) {
     checkAutoFinished();
   }
 
-    function renderHeaderInfo() {
+  function renderHeaderInfo() {
     const { teamCount, songCount, venue } = gameState.settings;
     const titleElem = document.getElementById("header-venue-title");
     if (titleElem) {
@@ -1788,16 +1755,15 @@ function markConditionAsUsed(condition) {
 
     const remainFrames = totalFrames - filledCount;
     const remainElem = document.getElementById("remaining-time");
-
     if (!remainElem) return;
 
     if (remainFrames === 0) {
-      remainElem.textContent = "最終結果を表示";
+      remainElem.textContent = "[ 最終結果を表示 ]";
       remainElem.classList.add("result-ready");
       remainElem.disabled = false;
     } else {
       const remainMinutes = remainFrames * 5;
-      remainElem.textContent = `残り ${remainFrames} フレーム (約${remainMinutes}分)`;
+      remainElem.textContent = `[ 残 ${remainFrames}F / 約${remainMinutes}m ]`;
       remainElem.classList.remove("result-ready");
       remainElem.disabled = true;
     }
@@ -1810,11 +1776,11 @@ function markConditionAsUsed(condition) {
     const headerRow = document.getElementById("score-table-header");
     const tbody = document.getElementById("score-table-body");
 
-    let headerHTML = `<th style="width: 80px;">チーム</th>`;
+    let headerHTML = `<th style="width: 80px;">TEAM</th>`;
     for (let s = 0; s < songCount; s++) {
-      headerHTML += `<th>${s + 1}曲目</th>`;
+      headerHTML += `<th>${s + 1}F</th>`;
     }
-    headerHTML += `<th style="width: 70px;">合計</th>`;
+    headerHTML += `<th style="width: 70px;">TOTAL</th>`;
     headerRow.innerHTML = headerHTML;
 
     tbody.innerHTML = "";
@@ -1857,7 +1823,7 @@ function markConditionAsUsed(condition) {
                 <span class="mark-val ${markClass}">${markText}</span>
               </div>
               <div class="frame-bottom">
-                ${res.isWaiting ? `<span class="waiting-text">次曲待ち</span>` : Math.round(res.subtotal)}
+                ${res.isWaiting ? `<span class="waiting-text">WAIT</span>` : Math.round(res.subtotal)}
               </div>
             </div>
           `;
@@ -1889,7 +1855,7 @@ function markConditionAsUsed(condition) {
   function renderRouletteTarget() {
     const { teamIdx, songIdx } = gameState.activeCell;
     const teamName = gameState.settings.teamNames[teamIdx] || `チーム${teamIdx + 1}`;
-    document.getElementById("target-frame-display").textContent = `対象: ${songIdx + 1}曲目 - ${teamName}`;
+    document.getElementById("target-frame-display").textContent = `> ${songIdx + 1}F - ${teamName}`;
   }
 
   function updateFooterConditionDisplay() {
@@ -1910,16 +1876,14 @@ function markConditionAsUsed(condition) {
     const penaltyVal = gameState.settings.rerollPenalty !== undefined ? gameState.settings.rerollPenalty : -5;
 
     if (!baseCond) {
-      /* 基本条件未選択時 */
-      elem.textContent = `【第${songIdx + 1}曲目】基本条件は未抽選です（「回す」を押してください）`;
+      elem.textContent = `[${songIdx + 1}F] 基本条件は未抽選（「回す」を押してください）`;
       if (btnSpin) { btnSpin.style.display = "flex"; btnSpin.style.flex = "3"; btnSpin.style.width = "30%"; }
       if (btnReroll) { btnReroll.style.display = "none"; }
     } else {
-      /* 基本条件選択済み */
       if (teamCond) {
-        elem.textContent = `【第${songIdx + 1}曲目 / ${teamName}専用】${teamCond}`;
+        elem.textContent = `[${songIdx + 1}F / ${teamName}専用] ${teamCond}`;
       } else {
-        elem.textContent = `【第${songIdx + 1}曲目 共通条件】${baseCond}`;
+        elem.textContent = `[${songIdx + 1}F 共通] ${baseCond}`;
       }
       if (btnSpin) { btnSpin.style.display = "none"; }
       if (btnReroll) {
@@ -1960,12 +1924,12 @@ function markConditionAsUsed(condition) {
       if (titleInput) titleInput.value = existing.title || "";
       initialRaw = Math.round(existing.rawScore);
       initialAvg = Math.round(existing.avgScore);
-      if (saveBtn) saveBtn.textContent = "更新";
+      if (saveBtn) saveBtn.textContent = "UPDATE";
     } else {
       if (titleInput) titleInput.value = "";
       initialRaw = 90;
       initialAvg = 85;
-      if (saveBtn) saveBtn.textContent = "セット";
+      if (saveBtn) saveBtn.textContent = "SET";
     }
 
     setWheelValue('raw', initialRaw);
@@ -1983,16 +1947,13 @@ function markConditionAsUsed(condition) {
     }
 
     const { teamIdx, songIdx } = gameState.activeCell;
-    const existing = gameState.scores[teamIdx][songIdx];
-
     const effCond = getEffectiveCondition(teamIdx, songIdx) || "（条件未指定）";
-    const conditionToSave = effCond;
 
     gameState.scores[teamIdx][songIdx] = {
       rawScore: Math.round(rawVal),
       avgScore: Math.round(avgVal),
       title: titleVal,
-      condition: conditionToSave
+      condition: effCond
     };
 
     const res = calculateFrameResult(teamIdx, songIdx);
@@ -2002,9 +1963,8 @@ function markConditionAsUsed(condition) {
     renderApp();
     syncInputFormWithActiveCell();
 
-        if (res) {
+    if (res) {
       if (res.isStrike) {
-        // 前の曲（songIdx - 1）が存在し、かつストライクだったか判定
         let isConsecutive = false;
         if (songIdx > 0) {
           const prevRes = calculateFrameResult(teamIdx, songIdx - 1);
@@ -2012,33 +1972,30 @@ function markConditionAsUsed(condition) {
             isConsecutive = true;
           }
         }
-        
-        // 判定結果を第2引数に渡して呼び出す
         triggerEffect("strike", isConsecutive);
       } else if (res.isSpare) {
         triggerEffect("spare");
       }
     }
-
   }
 
   let effectTimer = null;
   let strikeInterval = null;
+  let animInterval = null;
 
-  // 第2引数 isConsecutive (true: 連続ストライク / false: 単発ストライク) を追加
   function triggerEffect(type, isConsecutive = false) {
     const overlay = document.getElementById("effect-overlay");
     const textElem = document.getElementById("effect-text");
     const strikeImg = document.getElementById("strike-img");
     if (!overlay || !textElem) return;
 
-    // 前回のタイマーと振動クラスをリセット
     clearTimeout(effectTimer);
     if (strikeInterval) clearInterval(strikeInterval);
+    if (animInterval) clearInterval(animInterval);
     if (strikeImg) strikeImg.classList.remove("shake");
 
     overlay.className = "effect-overlay";
-    void overlay.offsetWidth; // リフロー発生
+    void overlay.offsetWidth;
 
     if (type === "strike") {
       if (strikeImg) {
@@ -2046,45 +2003,37 @@ function markConditionAsUsed(condition) {
         strikeImg.src = "1.jpg";
         overlay.classList.add("strike-anim", "active");
 
-        // ① 1.jpg と 2.jpg を交互に表示（2秒間）
         strikeInterval = setInterval(() => {
           isImage1 = !isImage1;
           strikeImg.src = isImage1 ? "1.jpg" : "2.jpg";
         }, 100);
 
-        // ② 2秒経過：3.jpgに切り替え
         setTimeout(() => {
           if (strikeInterval) clearInterval(strikeInterval);
           strikeImg.src = "3.jpg";
-
-          // 連続ストライク（isConsecutive が true）の時だけ振動クラスを追加
           if (isConsecutive) {
             strikeImg.classList.add("shake");
           }
         }, 2000);
 
-        // ③ 3秒経過：演出終了（画面を戻す & 振動を解除）
         effectTimer = setTimeout(() => {
           overlay.className = "effect-overlay";
           strikeImg.classList.remove("shake");
         }, 3000);
       }
-     } else if (type === "spare") {
+    } else if (type === "spare") {
       if (strikeImg) {
-        // 4 -> 5 -> 6 -> 5 の順番でループさせると 4 -> 5 -> 6 -> 5 -> 4 ... と交互になる
         const spareFrames = ["4.jpg", "5.jpg", "6.jpg", "5.jpg"];
         let frameIndex = 0;
 
         strikeImg.src = spareFrames[0];
         overlay.classList.add("spare-anim", "active");
 
-        // ① 0.1秒(100ms)ごとに 4 -> 5 -> 6 -> 5 ... を順番に表示（3秒間）
         animInterval = setInterval(() => {
           frameIndex = (frameIndex + 1) % spareFrames.length;
           strikeImg.src = spareFrames[frameIndex];
         }, 100);
 
-        // ② 3秒（3000ms）経過したら演出終了
         effectTimer = setTimeout(() => {
           if (animInterval) clearInterval(animInterval);
           overlay.className = "effect-overlay";
@@ -2092,9 +2041,6 @@ function markConditionAsUsed(condition) {
       }
     }
   }
-
-
-
 
   function advanceToNextUnfilledCell() {
     const { teamCount, songCount } = gameState.settings;
@@ -2129,109 +2075,67 @@ function markConditionAsUsed(condition) {
     };
 
     const modalTitle = document.getElementById("roulette-modal-title");
-    if (modalTitle) modalTitle.textContent = `🎰 第${songIdx + 1}曲目 基本条件ルーレット`;
+    if (modalTitle) modalTitle.textContent = `[SLOT] ${songIdx + 1}F 基本条件ルーレット`;
 
     openModal("roulette-modal");
     runRouletteSpinInModal();
   }
 
-function runRouletteSpinInModal() {
-  if (isSpinning) return;
+  function runRouletteSpinInModal() {
+    if (isSpinning) return;
 
-  // conditions.html で管理されている最新の条件を取得
-  conditionsList = fetchConditions();
-
-  if (!Array.isArray(conditionsList) || conditionsList.length === 0) {
-    alert("選曲条件が登録されていません。");
-    return;
-  }
-
-  const usedConditions = loadUsedConditions();
-
-  // まだこのゲームで使っていない条件だけを抽選対象にする
-  const availableConditions = conditionsList.filter(
-    condition => !usedConditions.includes(condition)
-  );
-
-  if (availableConditions.length === 0) {
-    alert("このゲームで使用できる選曲条件がなくなりました。");
-    return;
-  }
-
-  isSpinning = true;
-
-  const reelWindow = document.getElementById("reel-window");
-  const reelText = document.getElementById("reel-text");
-  const closeBtn = document.getElementById("btn-modal-spin-close");
-
-  if (closeBtn) {
-    closeBtn.style.display = "none";
-  }
-
-  if (reelWindow) {
-    reelWindow.classList.add("spinning");
-  }
-
-  let counter = 0;
-
-  const interval = setInterval(() => {
-
-    // 回転中の表示だけ全条件からランダム表示
-    const randomItem =
-      conditionsList[
-        Math.floor(Math.random() * conditionsList.length)
-      ];
-
-    if (reelText) {
-      reelText.textContent = randomItem;
+    conditionsList = fetchConditions();
+    if (!Array.isArray(conditionsList) || conditionsList.length === 0) {
+      alert("選曲条件が登録されていません。");
+      return;
     }
 
-    counter++;
-
-    if (counter > 20) {
-      clearInterval(interval);
-
-      if (reelWindow) {
-        reelWindow.classList.remove("spinning");
-      }
-
-      // 最終決定は「未使用条件」からのみ
-      const finalSelected =
-        availableConditions[
-          Math.floor(Math.random() * availableConditions.length)
-        ];
-
-      if (reelText) {
-        reelText.textContent = finalSelected;
-      }
-
-      ensureConditionsArrays();
-
-      if (currentSpinContext.mode === "base") {
-        gameState.frameConditions[currentSpinContext.songIdx] =
-          finalSelected;
-
-      } else if (currentSpinContext.mode === "reroll") {
-        gameState.teamConditions[currentSpinContext.teamIdx][currentSpinContext.songIdx] =
-          finalSelected;
-      }
-
-      gameState.currentCondition = finalSelected;
-
-      // このゲームでは使用済みにする
-      markConditionAsUsed(finalSelected);
-
-      isSpinning = false;
-
-      saveState();
-      renderApp();
-
-      if (closeBtn) {
-        closeBtn.style.display = "block";
-      }
+    const usedConditions = loadUsedConditions();
+    const availableConditions = conditionsList.filter(condition => !usedConditions.includes(condition));
+    if (availableConditions.length === 0) {
+      alert("このゲームで使用できる選曲条件がなくなりました。");
+      return;
     }
-  }, 80);
-}
+
+    isSpinning = true;
+
+    const reelWindow = document.getElementById("reel-window");
+    const reelText = document.getElementById("reel-text");
+    const closeBtn = document.getElementById("btn-modal-spin-close");
+
+    if (closeBtn) closeBtn.style.display = "none";
+    if (reelWindow) reelWindow.classList.add("spinning");
+
+    let counter = 0;
+    const interval = setInterval(() => {
+      const randomItem = conditionsList[Math.floor(Math.random() * conditionsList.length)];
+      if (reelText) reelText.textContent = randomItem;
+      counter++;
+
+      if (counter > 20) {
+        clearInterval(interval);
+        if (reelWindow) reelWindow.classList.remove("spinning");
+
+        const finalSelected = availableConditions[Math.floor(Math.random() * availableConditions.length)];
+        if (reelText) reelText.textContent = finalSelected;
+
+        ensureConditionsArrays();
+        if (currentSpinContext.mode === "base") {
+          gameState.frameConditions[currentSpinContext.songIdx] = finalSelected;
+        } else if (currentSpinContext.mode === "reroll") {
+          gameState.teamConditions[currentSpinContext.teamIdx][currentSpinContext.songIdx] = finalSelected;
+        }
+
+        gameState.currentCondition = finalSelected;
+        markConditionAsUsed(finalSelected);
+        isSpinning = false;
+
+        saveState();
+        renderApp();
+        if (closeBtn) closeBtn.style.display = "block";
+      }
+    }, 80);
+  }
 
   function openRerollModal() {
     if (isSpinning) return;
@@ -2260,9 +2164,7 @@ function runRouletteSpinInModal() {
       const opt = document.createElement("option");
       opt.value = t;
       opt.textContent = teamNames[t] || `チーム${t + 1}`;
-      if (t === teamIdx) {
-        opt.selected = true;
-      }
+      if (t === teamIdx) opt.selected = true;
       selectElem.appendChild(opt);
     }
 
@@ -2289,7 +2191,7 @@ function runRouletteSpinInModal() {
 
     const modalTitle = document.getElementById("roulette-modal-title");
     const teamName = gameState.settings.teamNames[selectedTeamIdx] || `チーム${selectedTeamIdx + 1}`;
-    if (modalTitle) modalTitle.textContent = `🎰 第${gameState.activeCell.songIdx + 1}曲目 引き直し (${teamName})`;
+    if (modalTitle) modalTitle.textContent = `[REROLL] ${gameState.activeCell.songIdx + 1}F 引き直し (${teamName})`;
 
     openModal("roulette-modal");
     runRouletteSpinInModal();
@@ -2297,7 +2199,7 @@ function runRouletteSpinInModal() {
 
   function openSettingsModal() {
     const { teamCount, songCount, teamNames, venue, strikeLine, spareDiff, rerollPenalty, finalStrikeBonus, finalSpareBonus, theme } = gameState.settings;
-    
+
     document.getElementById("setting-venue").value = venue || "カラオケルーム";
     document.getElementById("setting-team-count").value = teamCount;
     document.getElementById("setting-song-count").value = songCount;
@@ -2409,17 +2311,14 @@ function runRouletteSpinInModal() {
   }
 
   function confirmClearScores() {
-  if (confirm("現在の全チーム・全曲の入力スコアを削除してリセットしますか？（設定は保持されます）")) {
-    initEmptyScores();
-
-    // 新しいゲームなので、使用済み条件もリセット
-    localStorage.removeItem(USED_CONDITIONS_KEY);
-
-    saveState();
-    renderApp();
-    syncInputFormWithActiveCell();
+    if (confirm("現在の全チーム・全曲の入力スコアを削除してリセットしますか？（設定は保持されます）")) {
+      initEmptyScores();
+      localStorage.removeItem(USED_CONDITIONS_KEY);
+      saveState();
+      renderApp();
+      syncInputFormWithActiveCell();
+    }
   }
-}
 
   function openBreakdownModal() {
     ensureRerollPenalties();
@@ -2440,7 +2339,7 @@ function runRouletteSpinInModal() {
         <table class="breakdown-table">
           <thead>
             <tr>
-              <th>曲</th>
+              <th>F</th>
               <th>曲名/条件</th>
               <th>素点</th>
               <th>平均</th>
@@ -2476,7 +2375,7 @@ function runRouletteSpinInModal() {
               <td>${res.displayDiff}</td>
               <td>${res.mark}</td>
               <td>${Math.round(res.baseScore)}</td>
-              <td>${res.isWaiting ? "次曲待ち" : Math.round(res.bonus)}</td>
+              <td>${res.isWaiting ? "WAIT" : Math.round(res.bonus)}</td>
               <td><b>${res.isWaiting ? Math.round(res.baseScore) : Math.round(res.subtotal)}</b></td>
             </tr>
           `;
@@ -2501,7 +2400,7 @@ function runRouletteSpinInModal() {
       html += `
           </tbody>
         </table>
-        <div style="display:flex; flex-direction:column; gap:4px; font-size:0.75rem; background:var(--summary-bg); padding:6px 8px; border-radius:4px; margin-top:4px;">
+        <div style="display:flex; flex-direction:column; gap:4px; font-size:0.75rem; background:var(--summary-bg); border:1px solid var(--border-color); padding:6px 8px; border-radius:2px; margin-top:4px;">
           <div style="display:flex; justify-content:space-between;">
             <span>素点合計: <b>${Math.round(totalRaw)}点</b></span>
             <span>素点平均: <b>${avgRaw}点</b></span>
@@ -2579,10 +2478,10 @@ function runRouletteSpinInModal() {
 
       html += `<div style="text-align:center; font-size:1.2rem; margin-bottom:12px; font-weight:bold; color:var(--accent-yellow);">`;
       if (isDraw) {
-        html += `🤝 引き分け！ (${Math.round(teamResults[0].score)}点)`;
+        html += `DRAW! 引き分け (${Math.round(teamResults[0].score)}点)`;
       } else {
-        html += `👑 1位: ${teamResults[0].name} (${Math.round(teamResults[0].score)}点)<br>`;
-        html += `<span style="font-size:0.9rem; color:var(--text-sub);">2位: ${teamResults[1].name} (${Math.round(teamResults[1].score)}点) / 点差: ${Math.round(diff)}点</span>`;
+        html += `WIN: ${teamResults[0].name} (${Math.round(teamResults[0].score)}点)<br>`;
+        html += `<span style="font-size:0.9rem; color:var(--text-sub);">2位: ${teamResults[1].name} (${Math.round(teamResults[1].score)}点) / 差: ${Math.round(diff)}点</span>`;
       }
       html += `</div>`;
     } else {
@@ -2857,9 +2756,9 @@ function runRouletteSpinInModal() {
   function openModal(id) { document.getElementById(id).classList.add("active"); }
   function closeModal(id) { document.getElementById(id).classList.remove("active"); }
 
-function openConditionsEditor() {
-  window.location.href = "conditions.html";
-}
+  function openConditionsEditor() {
+    window.location.href = "conditions.html";
+  }
 </script>
 </body>
 </html>
